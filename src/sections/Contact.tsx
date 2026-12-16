@@ -1,13 +1,18 @@
 
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "motion/react";
 import {
-  ArrowUpRight,
   Mail,
   MapPin,
   Send,
   MessageSquare,
 } from "lucide-react";
+import {
+  addDoc,
+  collection,
+  serverTimestamp,
+} from "firebase/firestore";
+import { db } from "../firebase";
 import "../styles/Contact.css";
 
 function Contact() {
@@ -18,28 +23,62 @@ function Contact() {
     message: "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
   const handleChange = (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setFormData({
       ...formData,
       [event.target.name]: event.target.value,
     });
+
+    setSubmitStatus(null);
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    // Firebase submission will be added in a later step.
-    console.log("Enquiry submitted:", formData);
-    alert("Thank you! Your enquiry form is ready for Firebase integration.");
+    if (isSubmitting) return;
 
-    setFormData({
-      name: "",
-      email: "",
-      service: "",
-      message: "",
-    });
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      await addDoc(collection(db, "enquiries"), {
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
+        service: formData.service,
+        message: formData.message.trim(),
+        createdAt: serverTimestamp(),
+      });
+
+      setSubmitStatus({
+        type: "success",
+        message: "Thank you! Your enquiry has been sent successfully. We'll be in touch.",
+      });
+
+      setFormData({
+        name: "",
+        email: "",
+        service: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Error submitting enquiry:", error);
+
+      setSubmitStatus({
+        type: "error",
+        message: "Sorry, we couldn't send your enquiry. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -130,6 +169,8 @@ function Contact() {
                   placeholder="John Doe"
                   value={formData.name}
                   onChange={handleChange}
+                  minLength={2}
+                  maxLength={100}
                   required
                 />
               </div>
@@ -143,6 +184,7 @@ function Contact() {
                   placeholder="john@example.com"
                   value={formData.email}
                   onChange={handleChange}
+                  maxLength={254}
                   required
                 />
               </div>
@@ -175,12 +217,37 @@ function Contact() {
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
+                minLength={10}
+                maxLength={3000}
                 required
               />
             </div>
 
-            <button type="submit" className="contact-submit">
-              Send enquiry
+            {submitStatus && (
+              <p
+                role="status"
+                aria-live="polite"
+                style={{
+                  color: submitStatus.type === "success" ? "#38bdf8" : "#f87171",
+                  marginBottom: "18px",
+                  lineHeight: 1.6,
+                  fontSize: "0.9rem",
+                }}
+              >
+                {submitStatus.message}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="contact-submit"
+              disabled={isSubmitting}
+              style={{
+                opacity: isSubmitting ? 0.7 : 1,
+                cursor: isSubmitting ? "not-allowed" : "pointer",
+              }}
+            >
+              {isSubmitting ? "Sending..." : "Send enquiry"}
               <Send size={18} />
             </button>
           </motion.form>
@@ -191,4 +258,3 @@ function Contact() {
 }
 
 export default Contact;
-

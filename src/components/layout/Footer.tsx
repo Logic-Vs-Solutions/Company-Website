@@ -1,11 +1,11 @@
+import { ArrowUpRight, Mail } from "lucide-react";
 
 import {
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  Mail,
-  Instagram,
-} from "lucide-react";
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+} from "react-icons/fa";
+
 import "../../styles/Footer.css";
 
 function Footer() {
@@ -59,13 +59,13 @@ function Footer() {
 
             <div className="footer-socials">
               <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
-                <Github size={19} />
+                <FaGithub size={19} />
               </a>
               <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <Linkedin size={19} />
+                <FaLinkedin size={19} />
               </a>
               <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
-                <Instagram size={19} />
+                <FaInstagram size={19} />
               </a>
             </div>
           </div>
