@@ -6,36 +6,41 @@ import {
   Code2,
   Rocket,
   ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
 import "../styles/Approach.css";
 
 const steps = [
   {
     number: "01",
-    title: "Discovery & Planning",
+    title: "Discovery & Strategy",
     description:
-      "We start by understanding the problem, your goals, and the people who will use the solution. Then we define a clear plan.",
+      "We explore the challenge, understand the vision, and identify the right direction for the solution.",
+    detail: "Understand the vision",
     icon: Search,
   },
   {
     number: "02",
     title: "Design & Architecture",
     description:
-      "We plan the structure and user experience, creating a solid foundation before development begins.",
+      "We shape the experience, plan the architecture, and establish a strong technical foundation.",
+    detail: "Build the blueprint",
     icon: PenTool,
   },
   {
     number: "03",
-    title: "Development & Testing",
+    title: "Engineering & Testing",
     description:
-      "We turn the plan into a working product, testing and refining it as we build.",
+      "We develop, integrate, test, and refine every component to create a reliable working product.",
+    detail: "Turn ideas into products",
     icon: Code2,
   },
   {
     number: "04",
-    title: "Deployment & Support",
+    title: "Launch & Evolution",
     description:
-      "We prepare the solution for launch and provide ongoing support as it grows and evolves.",
+      "We deploy the solution, monitor its performance, and support its continued growth.",
+    detail: "Launch and keep improving",
     icon: Rocket,
   },
 ];
@@ -44,26 +49,35 @@ function Approach() {
   return (
     <section className="approach section-padding" id="approach">
       <div className="container">
+
         <motion.div
           className="approach-heading"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-          <span className="section-label">HOW WE WORK</span>
+          <span className="section-label">
+            <span className="section-label-dot" />
+            OUR APPROACH
+          </span>
 
           <h2>
-            From concept to <span className="gradient-text">reality.</span>
+            A vision. A strategy.
+            <br />
+            <span className="gradient-text">An engineered reality.</span>
           </h2>
 
           <p>
-            Great technology starts with a clear purpose. Our process keeps
-            every stage focused, structured, and connected.
+            Every great solution follows a purpose-driven process.
+            We connect creativity, engineering, and execution to
+            transform possibilities into working technology.
           </p>
         </motion.div>
 
-        <div className="approach-grid">
+        <div className="approach-timeline">
+          <div className="approach-timeline-line" />
+
           {steps.map((step, index) => {
             const Icon = step.icon;
 
@@ -71,20 +85,32 @@ function Approach() {
               <motion.article
                 className="approach-card"
                 key={step.number}
-                initial={{ opacity: 0, y: 35 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.12 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: index * 0.12,
+                }}
               >
                 <div className="approach-card-top">
-                  <span className="approach-number">{step.number}</span>
+                  <span className="approach-number">
+                    {step.number}
+                  </span>
+
                   <div className="approach-icon">
-                    <Icon size={23} />
+                    <Icon size={24} strokeWidth={1.7} />
                   </div>
                 </div>
 
                 <h3>{step.title}</h3>
+
                 <p>{step.description}</p>
+
+                <div className="approach-card-detail">
+                  <CheckCircle2 size={15} />
+                  <span>{step.detail}</span>
+                </div>
 
                 {index !== steps.length - 1 && (
                   <div className="approach-arrow">
@@ -95,11 +121,23 @@ function Approach() {
             );
           })}
         </div>
+
+        <motion.div
+          className="approach-bottom"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <span>01 — 04</span>
+          <p>
+            One connected process. From the first idea to the final product.
+          </p>
+        </motion.div>
+
       </div>
     </section>
   );
 }
 
 export default Approach;
-
-

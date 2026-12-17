@@ -4,7 +4,6 @@ import {
   Code2,
   MessageCircle,
   Gamepad2,
-  ExternalLink
 } from 'lucide-react';
 
 import { motion } from 'motion/react';
@@ -14,8 +13,7 @@ const projects = [
     number: '01',
     category: 'BUSINESS SOFTWARE',
     title: "Shelly's Salon Studio",
-    description:
-      'A complete digital solution combining a professional salon website, customer booking experience and salon management platform.',
+    description: 'An integrated website, booking and management platform.',
     technologies: ['React', 'TypeScript', 'Firebase'],
     status: 'In Development',
     icon: Code2,
@@ -25,8 +23,7 @@ const projects = [
     number: '02',
     category: 'COMMUNICATION TECHNOLOGY',
     title: 'Offline Messenger',
-    description:
-      'An offline-first messaging application designed to enable communication over local networks, with a vision for broader connectivity.',
+    description: 'A local-network messaging experience built for offline communication.',
     technologies: ['React', 'TypeScript', 'Socket.IO'],
     status: 'Prototype',
     icon: MessageCircle,
@@ -36,8 +33,7 @@ const projects = [
     number: '03',
     category: 'GAME DEVELOPMENT',
     title: 'South African Survival',
-    description:
-      'An open-world survival game inspired by South Africa, featuring exploration, survival mechanics, vehicles and a zombie apocalypse.',
+    description: 'An open-world survival experience inspired by South Africa.',
     technologies: ['Unity 6', 'C#', 'URP'],
     status: 'In Development',
     icon: Gamepad2,
@@ -50,24 +46,31 @@ export default function Projects() {
     <section className="projects section-padding" id="projects">
       <div className="container">
 
-        <div className="projects-header">
+        <motion.div
+          className="projects-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
           <div>
             <span className="section-label">
+              <span className="projects-label-line" />
               03 / SELECTED WORK
             </span>
 
             <h2>
-              Ideas into
+              Built to
               <br />
-              <span className="gradient-text">reality.</span>
+              <span className="gradient-text">make an impact.</span>
             </h2>
           </div>
 
           <p>
-            A look at the digital products, platforms and
-            experiences we're building at CogencyTech.
+            A selection of digital products and experiences
+            being engineered at CogencyTech.
           </p>
-        </div>
+        </motion.div>
 
         <div className="projects-grid">
           {projects.map((project, index) => {
@@ -77,21 +80,29 @@ export default function Projects() {
               <motion.article
                 key={project.number}
                 className={`project-card ${project.className}`}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  duration: 0.6,
+                  duration: 0.7,
                   delay: index * 0.15,
                 }}
               >
                 <div className="project-visual">
-                  <span className="project-visual-number">
-                    PROJECT / {project.number}
-                  </span>
+
+                  <div className="project-visual-top">
+                    <span>PROJECT / {project.number}</span>
+                    <span className="project-visual-dot" />
+                  </div>
+
+                  <div className="project-visual-pattern">
+                    <div className="project-pattern-circle circle-one" />
+                    <div className="project-pattern-circle circle-two" />
+                    <div className="project-pattern-circle circle-three" />
+                  </div>
 
                   <div className="project-visual-icon">
-                    <Icon size={65} strokeWidth={1.2} />
+                    <Icon size={66} strokeWidth={1.2} />
                   </div>
 
                   <span className="project-visual-category">
@@ -119,7 +130,7 @@ export default function Projects() {
                   </div>
 
                   <div className="project-footer">
-                    <span>COGENCYTECH PROJECT</span>
+                    <span>COGENCYTECH / {project.number}</span>
                     <ArrowUpRight size={19} />
                   </div>
 
@@ -129,13 +140,18 @@ export default function Projects() {
           })}
         </div>
 
-        <div className="projects-bottom">
-          <span>MORE INNOVATIONS ARE IN THE WORKS.</span>
-          <ExternalLink size={17} />
-        </div>
+        <motion.div
+          className="projects-bottom"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <span>ENGINEERING WHAT COMES NEXT.</span>
+          <ArrowUpRight size={18} />
+        </motion.div>
 
       </div>
     </section>
   );
 }
-

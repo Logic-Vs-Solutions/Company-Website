@@ -1,6 +1,7 @@
 
 import Navbar from './components/layout/Navbar';
 import Footer from "./components/layout/Footer";
+import EarthBackground from './components/EarthBackground';
 
 import Hero from './sections/Hero';
 import About from './sections/About';
@@ -19,6 +20,7 @@ import './styles/Projects.css';
 function App() {
   return (
     <>
+    <EarthBackground />
       <Navbar />
 
       <main>
